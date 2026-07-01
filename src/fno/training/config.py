@@ -21,10 +21,13 @@ class TrainingConfig:
     learning_rate: float = 1e-3
     weight_decay: float = 1e-4
 
+    # Learning rate schedule — step decay, following Li et al. (2020)
+    lr_decay_every: int = 30
+    lr_decay_factor: float = 0.5
+
     # Data split
     train_fraction: float = 0.8
     val_fraction: float = 0.1
-    # test_fraction is implicitly 1 - train - val
 
     # Checkpointing
     checkpoint_dir: str = 'checkpoints'
@@ -33,7 +36,7 @@ class TrainingConfig:
     # Reproducibility
     seed: int = 42
 
-    # Device — 'cpu', 'cuda', or 'mps'
+    # Device
     device: str = 'cpu'
 
     data: DataConfig = field(default_factory=DataConfig)

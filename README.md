@@ -1,11 +1,11 @@
 # Fourier Neural Operator
 
-A from-scratch PyTorch implementation of the **Fourier Neural Operator (FNO)** applied to two benchmark PDEs:
+An implementation of the **Fourier Neural Operator (FNO)** applied to two benchmark PDEs:
 
 - **1D Burgers equation** — viscous shock formation, resolution-invariance benchmark
 - **2D Navier-Stokes equation** — incompressible turbulent flow, pseudo-spectral solver
 
-The FNO learns the solution operator of a parametric PDE — mapping initial conditions to solutions — and generalizes to unseen spatial resolutions without retraining.
+The FNO learns the solution operator of a parametric PDE —  mapping initial conditions to solutions — and generalizes to unseen spatial resolutions without retraining.
 
 Based on [Li et al. (2020), *Fourier Neural Operator for Parametric Partial Differential Equations*](https://arxiv.org/abs/2010.08895).
 
