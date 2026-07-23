@@ -28,7 +28,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-RESOLUTIONS = [32, 64, 128, 256]
+RESOLUTIONS = [32, 64, 128, 256, 512, 1024]
 
 
 def parse_args():
@@ -241,6 +241,18 @@ def main():
             opset_version=17,
             dynamic_axes={'initial_condition': {0: 'batch'}, 'solution': {0: 'batch'}},
         )
+
+        # The exporter may have split the model into a small .onnx graph file
+        # plus a separate .onnx.data weights file ("external data"). Loading
+        # that split format in the browser is fragile and version-sensitive.
+        # Since this model is small, consolidate everything into one
+        # self-contained file instead.
+        import onnx
+        onnx_model = onnx.load(str(onnx_path), load_external_data=True)
+        onnx.save(onnx_model, str(onnx_path))
+        external_data_path = Path(str(onnx_path) + '.data')
+        if external_data_path.exists():
+            external_data_path.unlink()
 
         size_kb = onnx_path.stat().st_size / 1024
         print(f'  Saved to {onnx_path} ({size_kb:.0f} KB)')
