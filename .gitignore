@@ -7,7 +7,7 @@ build/
 .venv/
 .env
 
-data/
+/data/
 checkpoints/
 notebooks/.ipynb_checkpoints/
 
